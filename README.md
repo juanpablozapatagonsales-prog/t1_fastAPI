@@ -33,6 +33,8 @@ t1_fastAPI/
 │       └── view.py          # Consumo de la API por consola (CLI)
 ├── test/
 │   └── test_main.py
+├── .gitignore
+├── package-lock.json
 ├── requirements.txt
 ├── structure.sh
 └── README.md
@@ -83,9 +85,9 @@ t1_fastAPI/
 ```
 4. Crea un archivo `.env` con la conexión a tu MongoDB Atlas:
 ```
-   MONGO_URI="mongodb+srv://juanpablozapatagonsales_db_user:8XY747K70EzLYcVl@clusterapi.ln61rig.mongodb.net/?appName=Taller1_fastAPI"
+   MONGO_URL="mongodb+srv://<usuario>:<contraseña>@<cluster>/?appName=<nombre-app>"
 ```
-   🔒 Este archivo no se sube a GitHub.
+   `src/models/database.py` carga este archivo con `python-dotenv`. No subas `.env` a GitHub.
 5. Arranca el servidor:
 ```
    uvicorn src.main:app --reload
@@ -95,11 +97,11 @@ t1_fastAPI/
 ## ☁️ Despliegue en Render
 
 1. Sube el proyecto a GitHub.
-2. En Render crea un **Web Service** y conecta el repositorio.
+2. En Render crea un **Web Service**, conecta el repositorio y configura `MONGO_URL` en las variables de entorno con la URI de MongoDB.
 3. Configura:
    - **Build Command:** `pip install -r requirements.txt`
    - **Start Command:** `uvicorn src.main:app --host 0.0.0.0 --port $PORT`
-4. En **Environment** agrega la variable `MONGO_URI` con tu conexión de Atlas.
+4. En **Environment** agrega la variable `MONGO_URL` con tu conexión de Atlas.
 5. En MongoDB Atlas, entra a **Network Access** y permite la conexión desde Render.
 6. Cada `git push` vuelve a desplegar la API automáticamente. 🔄
 

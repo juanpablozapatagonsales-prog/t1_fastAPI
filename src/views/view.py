@@ -2,7 +2,7 @@ import requests
 
 URL = "https://first-proejct-in-fastapi.onrender.com"
 RUTA = "/trainee/"
-
+            
 # campo: tipo (str = texto, int = número)
 CAMPOS = {
     "document": str,
